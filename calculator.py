@@ -1,4 +1,5 @@
-def calculator(n,a,b):
+def calculator(a,b):
+    n=input("type of operator u need(+,/,//..)")
     if n == "+":
         result=a+b
     elif n=="-":
@@ -18,12 +19,16 @@ def calculator(n,a,b):
         else:
             return "undefined"
     else:
-        print("invalid operator")
+        return 0
     return result
-a=int(input("enter first number"))
-b=int(input("enter second number"))
-n=input("enter what u want to do:(+,-,**,/..)")
-result = calculator(n,a,b)
+a=float(input("enter first number"))
+b=float(input("enter second number"))
+result = calculator(a,b)
+if result==0:
+    print("try valid operator")
+    result=calculator(a,b)
+else:
+    result=result
 print(f"your result is:{result}")
 new_result=result
 while True:
@@ -31,7 +36,7 @@ while True:
     if calc=="yes" or new_result=="undefined":
         break
     else:
-        n=input("enter operators u want to do:(+,_,/,%...)")
         b=int(input("enter another number:"))
-        new_result=calculator(n,new_result,b)
+        new_result=calculator(new_result,b)
         print(f"new reslut is:{new_result}")
+print("the program stopped")
